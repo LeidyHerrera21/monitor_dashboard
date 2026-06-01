@@ -1,0 +1,152 @@
+/* ==========================================================================
+   RESET & CONFIGURACIÓN GLOBAL
+   ========================================================================== */
+   *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Fondo oscuro profundo con gradiente animado para simular distorsión */
+    background: linear-gradient(125deg, #090d16, #111827, #070a12);
+    background-size: 400% 400%;
+    animation: distorsionFondo 15s ease infinite;
+    color: #e2e8f0;
+    /* Tipografía elegante y moderna alternativa a Arial */
+    font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+    padding: 40px 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efecto de líneas de escaneo / interferencia sutil sobre todo el fondo */
+body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    z-index: 9999;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   ESTRUCTURA & CONTENEDORES
+   ========================================================================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #06b6d4; /* Cian elegante */
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+    position: relative;
+}
+
+/* ==========================================================================
+   SECCIÓN SECCIÓN CARDS (REJILLA & HOVERS)
+   ========================================================================== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(10px); /* Cristalografía elegante */
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover de las Tarjetas: Efecto de distorsión lumínica y elevación */
+.card:hover {
+    transform: translateY(-7px) scale(1.02);
+    border-color: #f43f5e; /* Borde rosa neón al pasar el cursor */
+    box-shadow: 0 15px 30px rgba(244, 63, 94, 0.2), 
+                -5px 0 15px rgba(6, 182, 212, 0.2); /* Doble sombra neón */
+}
+
+/* Línea decorativa glitch dentro de la tarjeta al hacer hover */
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, #06b6d4, #f43f5e, transparent);
+    transition: 0.5s;
+}
+.card:hover::after {
+    left: 100%;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #10b981; /* Verde esmeralda moderno */
+    text-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+    transition: color 0.3s;
+}
+
+/* Cambio de color del título al interactuar */
+.card:hover h2 {
+    color: #f43f5e; 
+}
+
+/* ==========================================================================
+   ELEMENTOS DE TEXTO & CÓDIGO
+   ========================================================================== */
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 14px;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace; /* Fuente de código elegante */
+    background: rgba(15, 23, 42, 0.7);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid #06b6d4;
+    color: #cbd5e1;
+}
+
+.procesos {
+    margin-top: 50px;
+    background: rgba(30, 41, 59, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   ANIMACIONES (KEYFRAMES)
+   ========================================================================== */
+@keyframes distorsionFondo {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
