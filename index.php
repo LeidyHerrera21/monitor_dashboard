@@ -47,6 +47,11 @@
             <pre id="uptime"></pre>
         </div>
 
+        <div class="card">
+            <h2>🎓 NOMBRE Y CARRERA</h2>
+            <pre id="nombre"></pre>
+        </div>
+
     </div>
 
     <div class="procesos">

@@ -38,7 +38,7 @@ $data = [
     "disk" => obtenerDisco(),
     "procesos" => obtenerProcesos(),
     "hostname" => gethostname(),
-    "uptime" => shell_exec("uptime")
-
+    "uptime" => shell_exec("uptime"),
+    "nombre_carrera" => "Leidy Herrera - Ingeniería de Software" // Ajustado para hacer match con JS
 ];
 echo json_encode($data, JSON_PRETTY_PRINT);

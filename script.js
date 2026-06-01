@@ -17,6 +17,8 @@ async function cargarDatos(){
     document.getElementById('uptime').innerText = data.uptime;
 
     document.getElementById('procesos').innerText = data.procesos;
+
+    document.getElementById('nombre').innerText = data.nombre_carrera
 }
 
 cargarDatos();
